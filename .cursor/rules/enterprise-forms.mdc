@@ -1,0 +1,7 @@
+---
+description: Enterprise Form Registry consumer rules — always follow AGENTS.md and .agents/skills/enterprise-form-filler/SKILL.md when working with enterprise forms.
+globs: ["**/*"]
+alwaysApply: true
+---
+
+Read and strictly follow `AGENTS.md` and `.agents/skills/enterprise-form-filler/SKILL.md`. Never edit files named `original.*` inside `forms/`. Always run `scripts/sync_registry.py pull`, `scripts/fill_form.py`, and `scripts/verify_form.py`.
