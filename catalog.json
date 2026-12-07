@@ -12,7 +12,11 @@
       "version": "1.0.0",
       "aliases": [
         "phiếu yêu cầu sửa chữa - cấp phát vật tư - pttt - phiếu xuất kho",
-        "bpsx-bm02"
+        "phiếu yêu cầu sửa chữa",
+        "phiếu cấp phát vật tư",
+        "phiếu xuất kho vật tư",
+        "bpsx-bm02",
+        "bpsx/bm02"
       ],
       "path": "forms/san-xuat/BPSX-BM02",
       "placeholder_count": 15,

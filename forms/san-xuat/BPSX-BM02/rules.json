@@ -7,7 +7,11 @@
     "department": "Bộ phận Sản xuất / Cơ điện",
     "aliases": [
       "phiếu yêu cầu sửa chữa - cấp phát vật tư - pttt - phiếu xuất kho",
-      "bpsx-bm02"
+      "phiếu yêu cầu sửa chữa",
+      "phiếu cấp phát vật tư",
+      "phiếu xuất kho vật tư",
+      "bpsx-bm02",
+      "bpsx/bm02"
     ],
     "template_file": "original.docx",
     "template_sha256": "4cc1cc4d1be60c8f983a7a0e0573635dfa92fa1f35f5f6d6b563e3368639e71f",
@@ -16,7 +20,7 @@
     "status": "approved",
     "version": "1.0.0",
     "reviewed_by": "duc.tpm",
-    "reviewed_at": "2026-12-07T02:11:11+00:00",
+    "reviewed_at": "2026-12-07T02:14:33+00:00",
     "page_setup": {
       "paper": "A4",
       "orientation": "portrait",
@@ -33,7 +37,8 @@
     "global_writing_tone": "Văn phong hành chính/kỹ thuật nội bộ doanh nghiệp: ngắn gọn, chuẩn xác thuật ngữ, không dùng văn nói.",
     "special_instructions": [
       "Giữ nguyên tuyệt đối file gốc original.docx, chỉ chèn dữ liệu lên bản sao.",
-      "Giữ nguyên layout, khung bảng, font chữ và trang in mẫu."
+      "Giữ nguyên layout 1 trang A4 khi số dòng vật tư <= 9 và độ dài các mục mô tả súc tích.",
+      "Không tự bịa số phiếu, ngày giờ hoặc chữ ký nếu nguồn thô không cung cấp."
     ]
   },
   "placeholders": [
@@ -715,7 +720,7 @@
       },
       "ai_rules": {
         "extraction_context": "Bảng danh sách vật tư/phụ tùng thay thế bao gồm 10 cột, ghi rõ số lượng và mã số tương ứng",
-        "special_requirements": "Giữ nguyên thứ tự cột; đánh STT tự động từ 1."
+        "special_requirements": "Đánh STT từ 1; dùng chữ 9pt không in đậm giãn dòng 1.0 trong bảng để tránh xuống dòng làm tràn trang A4."
       },
       "columns": [
         {
@@ -726,13 +731,13 @@
           "auto_sequence": true,
           "formatting": {
             "font_name": "Arial",
-            "font_size_pt": 10.0,
-            "bold": true,
+            "font_size_pt": 9.0,
+            "bold": false,
             "italic": null,
             "underline": false,
             "color_hex": null,
             "alignment": "center",
-            "line_spacing": 1.5,
+            "line_spacing": 1.0,
             "space_before_pt": null,
             "space_after_pt": 0.0
           },
@@ -753,13 +758,13 @@
           "auto_sequence": false,
           "formatting": {
             "font_name": "Arial",
-            "font_size_pt": 10.0,
-            "bold": true,
+            "font_size_pt": 9.0,
+            "bold": false,
             "italic": null,
             "underline": false,
             "color_hex": null,
-            "alignment": "justify",
-            "line_spacing": 1.5,
+            "alignment": "left",
+            "line_spacing": 1.0,
             "space_before_pt": null,
             "space_after_pt": 0.0
           },
@@ -780,13 +785,13 @@
           "auto_sequence": false,
           "formatting": {
             "font_name": "Arial",
-            "font_size_pt": 10.0,
-            "bold": true,
+            "font_size_pt": 9.0,
+            "bold": false,
             "italic": null,
             "underline": false,
             "color_hex": null,
-            "alignment": "justify",
-            "line_spacing": 1.5,
+            "alignment": "center",
+            "line_spacing": 1.0,
             "space_before_pt": null,
             "space_after_pt": 0.0
           },
@@ -807,13 +812,13 @@
           "auto_sequence": false,
           "formatting": {
             "font_name": "Arial",
-            "font_size_pt": 10.0,
-            "bold": true,
+            "font_size_pt": 9.0,
+            "bold": false,
             "italic": null,
             "underline": false,
             "color_hex": null,
-            "alignment": "justify",
-            "line_spacing": 1.5,
+            "alignment": "center",
+            "line_spacing": 1.0,
             "space_before_pt": null,
             "space_after_pt": 0.0
           },
@@ -834,13 +839,13 @@
           "auto_sequence": false,
           "formatting": {
             "font_name": "Arial",
-            "font_size_pt": 10.0,
-            "bold": true,
+            "font_size_pt": 9.0,
+            "bold": false,
             "italic": null,
             "underline": false,
             "color_hex": null,
             "alignment": "center",
-            "line_spacing": 1.5,
+            "line_spacing": 1.0,
             "space_before_pt": null,
             "space_after_pt": 0.0
           },
@@ -861,13 +866,13 @@
           "auto_sequence": false,
           "formatting": {
             "font_name": "Arial",
-            "font_size_pt": 10.0,
-            "bold": true,
+            "font_size_pt": 9.0,
+            "bold": false,
             "italic": null,
             "underline": false,
             "color_hex": null,
-            "alignment": "center",
-            "line_spacing": 1.5,
+            "alignment": "right",
+            "line_spacing": 1.0,
             "space_before_pt": null,
             "space_after_pt": 0.0
           },
@@ -888,13 +893,13 @@
           "auto_sequence": false,
           "formatting": {
             "font_name": "Arial",
-            "font_size_pt": 10.0,
-            "bold": true,
+            "font_size_pt": 9.0,
+            "bold": false,
             "italic": null,
             "underline": false,
             "color_hex": null,
-            "alignment": "center",
-            "line_spacing": 1.5,
+            "alignment": "right",
+            "line_spacing": 1.0,
             "space_before_pt": null,
             "space_after_pt": 0.0
           },
@@ -915,13 +920,13 @@
           "auto_sequence": false,
           "formatting": {
             "font_name": "Arial",
-            "font_size_pt": 10.0,
-            "bold": true,
+            "font_size_pt": 9.0,
+            "bold": false,
             "italic": null,
             "underline": false,
             "color_hex": null,
-            "alignment": "center",
-            "line_spacing": 1.5,
+            "alignment": "right",
+            "line_spacing": 1.0,
             "space_before_pt": null,
             "space_after_pt": 0.0
           },
@@ -942,13 +947,13 @@
           "auto_sequence": false,
           "formatting": {
             "font_name": "Arial",
-            "font_size_pt": 10.0,
-            "bold": true,
+            "font_size_pt": 9.0,
+            "bold": false,
             "italic": null,
             "underline": false,
             "color_hex": null,
-            "alignment": "center",
-            "line_spacing": 1.5,
+            "alignment": "right",
+            "line_spacing": 1.0,
             "space_before_pt": null,
             "space_after_pt": 0.0
           },
@@ -969,13 +974,13 @@
           "auto_sequence": false,
           "formatting": {
             "font_name": "Arial",
-            "font_size_pt": 10.0,
-            "bold": true,
+            "font_size_pt": 9.0,
+            "bold": false,
             "italic": null,
             "underline": false,
             "color_hex": null,
-            "alignment": "justify",
-            "line_spacing": 1.5,
+            "alignment": "center",
+            "line_spacing": 1.0,
             "space_before_pt": null,
             "space_after_pt": 0.0
           },

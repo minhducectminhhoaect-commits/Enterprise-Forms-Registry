@@ -7,13 +7,14 @@
 - **Nhóm / Phòng ban:** `san-xuat` (Bộ phận Sản xuất / Cơ điện)
 - **Định dạng gốc:** `original.docx` (`docx`)
 - **Trạng thái:** `approved` (v1.0.0)
-- **Từ khóa nhận diện (aliases):** phiếu yêu cầu sửa chữa - cấp phát vật tư - pttt - phiếu xuất kho, bpsx-bm02
+- **Từ khóa nhận diện (aliases):** phiếu yêu cầu sửa chữa - cấp phát vật tư - pttt - phiếu xuất kho, phiếu yêu cầu sửa chữa, phiếu cấp phát vật tư, phiếu xuất kho vật tư, bpsx-bm02, bpsx/bm02
 - **Khổ trang mẫu:** A4 portrait (Lề mm: T=5.1, B=5.1, L=17.5, R=5.1; Dự kiến 1 trang)
 
 ## 2. Văn phong chung & Quy tắc toàn cục
 - **Văn phong:** Văn phong hành chính/kỹ thuật nội bộ doanh nghiệp: ngắn gọn, chuẩn xác thuật ngữ, không dùng văn nói.
 - **Yêu cầu đặc biệt:** Giữ nguyên tuyệt đối file gốc original.docx, chỉ chèn dữ liệu lên bản sao.
-- **Yêu cầu đặc biệt:** Giữ nguyên layout, khung bảng, font chữ và trang in mẫu.
+- **Yêu cầu đặc biệt:** Giữ nguyên layout 1 trang A4 khi số dòng vật tư <= 9 và độ dài các mục mô tả súc tích.
+- **Yêu cầu đặc biệt:** Không tự bịa số phiếu, ngày giờ hoặc chữ ký nếu nguồn thô không cung cấp.
 
 ## 3. Quy tắc từng Placeholder
 
@@ -40,20 +41,20 @@
 ### Bảng `danh_sach_vat_tu` — Bảng dữ liệu (STT, TÊN VẬT TƯ, MÃ SỐ CATALOGUE, MÃ SỐ VT...)
 - **Chính sách tràn dòng (`overflow_policy`):** `clone_rows` (dòng mẫu sẵn có: 9)
 - **Ngữ cảnh trích xuất:** Bảng danh sách vật tư/phụ tùng thay thế bao gồm 10 cột, ghi rõ số lượng và mã số tương ứng
-- **Yêu cầu đặc biệt:** Giữ nguyên thứ tự cột; đánh STT tự động từ 1.
+- **Yêu cầu đặc biệt:** Đánh STT từ 1; dùng chữ 9pt không in đậm giãn dòng 1.0 trong bảng để tránh xuống dòng làm tràn trang A4.
 
 | Cột | Key | Kiểu | Định dạng | Văn phong / Công thức |
 | :---: | :--- | :--- | :--- | :--- |
-| 0 | `stt` (STT) | `number` | Arial, 10pt, Đậm, căn center | Chỉ ghi giá trị số thuần, chuẩn hóa dấu thập phân. |
-| 1 | `ten_vat_tu` (TÊN VẬT TƯ) | `string` | Arial, 10pt, Đậm, căn justify | Ngắn gọn, chuẩn xác thuật ngữ nội bộ doanh nghiệp; không lặp lại nhãn trường. |
-| 2 | `ma_so_catalogue` (MÃ SỐ CATALOGUE) | `string` | Arial, 10pt, Đậm, căn justify | Viết hoa đúng chuẩn danh từ riêng/họ tên hoặc mã số nội bộ. |
-| 3 | `ma_so_vt` (MÃ SỐ VT) | `string` | Arial, 10pt, Đậm, căn justify | Viết hoa đúng chuẩn danh từ riêng/họ tên hoặc mã số nội bộ. |
-| 4 | `dvt` (ĐVT) | `string` | Arial, 10pt, Đậm, căn center | Ngắn gọn, chuẩn xác thuật ngữ nội bộ doanh nghiệp; không lặp lại nhãn trường. |
-| 5 | `sl_yeu_cau` (SL yêu cầu) | `number` | Arial, 10pt, Đậm, căn center | Chỉ ghi giá trị số thuần, chuẩn hóa dấu thập phân. |
-| 6 | `sl_ton` (SL tồn) | `number` | Arial, 10pt, Đậm, căn center | Chỉ ghi giá trị số thuần, chuẩn hóa dấu thập phân. |
-| 7 | `sl_thuc_cap` (SLthực cấp) | `number` | Arial, 10pt, Đậm, căn center | Chỉ ghi giá trị số thuần, chuẩn hóa dấu thập phân. |
-| 8 | `sl_can_mua` (SLcần mua) | `number` | Arial, 10pt, Đậm, căn center | Chỉ ghi giá trị số thuần, chuẩn hóa dấu thập phân. |
-| 9 | `ngay_can` (Ngày cần) | `string` | Arial, 10pt, Đậm, căn justify | Định dạng ngày/giờ chuẩn hành chính Việt Nam (dd/mm/yyyy hoặc HHhMM ngày dd/mm/yyyy). |
+| 0 | `stt` (STT) | `number` | Arial, 9pt, căn center | Chỉ ghi giá trị số thuần, chuẩn hóa dấu thập phân. |
+| 1 | `ten_vat_tu` (TÊN VẬT TƯ) | `string` | Arial, 9pt, căn left | Ngắn gọn, chuẩn xác thuật ngữ nội bộ doanh nghiệp; không lặp lại nhãn trường. |
+| 2 | `ma_so_catalogue` (MÃ SỐ CATALOGUE) | `string` | Arial, 9pt, căn center | Viết hoa đúng chuẩn danh từ riêng/họ tên hoặc mã số nội bộ. |
+| 3 | `ma_so_vt` (MÃ SỐ VT) | `string` | Arial, 9pt, căn center | Viết hoa đúng chuẩn danh từ riêng/họ tên hoặc mã số nội bộ. |
+| 4 | `dvt` (ĐVT) | `string` | Arial, 9pt, căn center | Ngắn gọn, chuẩn xác thuật ngữ nội bộ doanh nghiệp; không lặp lại nhãn trường. |
+| 5 | `sl_yeu_cau` (SL yêu cầu) | `number` | Arial, 9pt, căn right | Chỉ ghi giá trị số thuần, chuẩn hóa dấu thập phân. |
+| 6 | `sl_ton` (SL tồn) | `number` | Arial, 9pt, căn right | Chỉ ghi giá trị số thuần, chuẩn hóa dấu thập phân. |
+| 7 | `sl_thuc_cap` (SLthực cấp) | `number` | Arial, 9pt, căn right | Chỉ ghi giá trị số thuần, chuẩn hóa dấu thập phân. |
+| 8 | `sl_can_mua` (SLcần mua) | `number` | Arial, 9pt, căn right | Chỉ ghi giá trị số thuần, chuẩn hóa dấu thập phân. |
+| 9 | `ngay_can` (Ngày cần) | `string` | Arial, 9pt, căn center | Định dạng ngày/giờ chuẩn hành chính Việt Nam (dd/mm/yyyy hoặc HHhMM ngày dd/mm/yyyy). |
 
 ## 5. Lệnh điền & Kiểm định chuẩn
 ```powershell
