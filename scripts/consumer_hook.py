@@ -69,7 +69,7 @@ def cmd_pre_tool() -> int:
                         print(json.dumps({"decision": "deny", "reason": reason}, ensure_ascii=False))
                         return 0
 
-    print("{}")
+    print('{"decision": "allow"}')
     return 0
 
 
