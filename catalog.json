@@ -1,0 +1,22 @@
+{
+  "$schema": "enterprise-form-catalog/v1.0",
+  "total_forms": 1,
+  "forms": [
+    {
+      "form_code": "BPSX-BM02",
+      "title": "Phiếu yêu cầu sửa chữa - Cấp phát vật tư - PTTT - Phiếu xuất kho",
+      "category": "san-xuat",
+      "department": "Bộ phận Sản xuất / Cơ điện",
+      "format": "docx",
+      "status": "approved",
+      "version": "1.0.0",
+      "aliases": [
+        "phiếu yêu cầu sửa chữa - cấp phát vật tư - pttt - phiếu xuất kho",
+        "bpsx-bm02"
+      ],
+      "path": "forms/san-xuat/BPSX-BM02",
+      "placeholder_count": 15,
+      "table_count": 1
+    }
+  ]
+}

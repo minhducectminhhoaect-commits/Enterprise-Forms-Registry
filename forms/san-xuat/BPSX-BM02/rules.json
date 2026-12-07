@@ -1,0 +1,1001 @@
+{
+  "$schema": "enterprise-form-rules/v1.0",
+  "form": {
+    "form_code": "BPSX-BM02",
+    "title": "Phiếu yêu cầu sửa chữa - Cấp phát vật tư - PTTT - Phiếu xuất kho",
+    "category": "san-xuat",
+    "department": "Bộ phận Sản xuất / Cơ điện",
+    "aliases": [
+      "phiếu yêu cầu sửa chữa - cấp phát vật tư - pttt - phiếu xuất kho",
+      "bpsx-bm02"
+    ],
+    "template_file": "original.docx",
+    "template_sha256": "4cc1cc4d1be60c8f983a7a0e0573635dfa92fa1f35f5f6d6b563e3368639e71f",
+    "format": "docx",
+    "language": "vi",
+    "status": "approved",
+    "version": "1.0.0",
+    "reviewed_by": "duc.tpm",
+    "reviewed_at": "2026-12-07T02:11:11+00:00",
+    "page_setup": {
+      "paper": "A4",
+      "orientation": "portrait",
+      "width_mm": 210.1,
+      "height_mm": 296.9,
+      "margins_mm": {
+        "top": 5.1,
+        "bottom": 5.1,
+        "left": 17.5,
+        "right": 5.1
+      },
+      "expected_pages": 1
+    },
+    "global_writing_tone": "Văn phong hành chính/kỹ thuật nội bộ doanh nghiệp: ngắn gọn, chuẩn xác thuật ngữ, không dùng văn nói.",
+    "special_instructions": [
+      "Giữ nguyên tuyệt đối file gốc original.docx, chỉ chèn dữ liệu lên bản sao.",
+      "Giữ nguyên layout, khung bảng, font chữ và trang in mẫu."
+    ]
+  },
+  "placeholders": [
+    {
+      "key": "don_vi",
+      "label": "Đơn vị",
+      "type": "string",
+      "kind": "inline_dot_leader",
+      "status": "approved",
+      "locator": {
+        "engine": "docx",
+        "table_index": 0,
+        "row_index": 0,
+        "cell_index": 0,
+        "paragraph_index": 2,
+        "scope": "table_cell",
+        "anchor_before": "Đơn vị :",
+        "anchor_after": "",
+        "placeholder_regex": "[…\\.]{3,}|_{3,}",
+        "original_span_text": "…………………"
+      },
+      "formatting": {
+        "font_name": "Arial",
+        "font_size_pt": 10.0,
+        "bold": true,
+        "italic": null,
+        "underline": false,
+        "color_hex": null,
+        "alignment": "left",
+        "line_spacing": 1.0,
+        "space_before_pt": null,
+        "space_after_pt": 0.0,
+        "preserve_template_run_style": true,
+        "dot_leader_mode": "replace_keep_prefix_space"
+      },
+      "constraints": {
+        "required": true,
+        "max_length": 100
+      },
+      "ai_rules": {
+        "writing_tone": "Ngắn gọn, chuẩn xác thuật ngữ nội bộ doanh nghiệp; không lặp lại nhãn trường.",
+        "special_requirements": "Kiểm tra đối chiếu tên thiết bị/bộ phận thống nhất với nội dung thô.",
+        "empty_behavior": "keep_template",
+        "extraction_context": "Tên bộ phận/đơn vị gửi yêu cầu, nằm ở ô bên trái phần Header, ngay dưới tên công ty BÌNH TIÊN",
+        "examples": []
+      }
+    },
+    {
+      "key": "so_phieu",
+      "label": "SỐ",
+      "type": "string",
+      "kind": "inline_dot_leader",
+      "status": "approved",
+      "locator": {
+        "engine": "docx",
+        "table_index": 0,
+        "row_index": 0,
+        "cell_index": 2,
+        "paragraph_index": 0,
+        "scope": "table_cell",
+        "anchor_before": "SỐ:",
+        "anchor_after": "",
+        "placeholder_regex": "[…\\.]{3,}|_{3,}",
+        "original_span_text": "..........................."
+      },
+      "formatting": {
+        "font_name": "Arial",
+        "font_size_pt": 12.0,
+        "bold": true,
+        "italic": null,
+        "underline": false,
+        "color_hex": null,
+        "alignment": "left",
+        "line_spacing": 1.0,
+        "space_before_pt": null,
+        "space_after_pt": 0.0,
+        "preserve_template_run_style": true,
+        "dot_leader_mode": "replace_keep_prefix_space"
+      },
+      "constraints": {
+        "required": false,
+        "max_length": 50
+      },
+      "ai_rules": {
+        "writing_tone": "Viết hoa đúng chuẩn danh từ riêng/họ tên hoặc mã số nội bộ.",
+        "special_requirements": "Nếu thiếu thông tin chữ ký/số phiếu thì giữ nguyên đường chấm để ký tay.",
+        "empty_behavior": "keep_template",
+        "extraction_context": "Số phiếu quản lý yêu cầu xuất kho/sửa chữa, nằm ở góc trên cùng bên phải",
+        "examples": []
+      }
+    },
+    {
+      "key": "trang",
+      "label": "Trang",
+      "type": "string",
+      "kind": "inline_dot_leader",
+      "status": "approved",
+      "locator": {
+        "engine": "docx",
+        "table_index": 0,
+        "row_index": 0,
+        "cell_index": 2,
+        "paragraph_index": 1,
+        "scope": "table_cell",
+        "anchor_before": "Trang:",
+        "anchor_after": "",
+        "placeholder_regex": "[…\\.]{3,}|_{3,}",
+        "original_span_text": "......................"
+      },
+      "formatting": {
+        "font_name": "Arial",
+        "font_size_pt": 12.0,
+        "bold": true,
+        "italic": null,
+        "underline": false,
+        "color_hex": null,
+        "alignment": "left",
+        "line_spacing": 1.0,
+        "space_before_pt": null,
+        "space_after_pt": 0.0,
+        "preserve_template_run_style": true,
+        "dot_leader_mode": "replace_keep_prefix_space"
+      },
+      "constraints": {
+        "required": false,
+        "max_length": 10
+      },
+      "ai_rules": {
+        "writing_tone": "Viết hoa đúng chuẩn danh từ riêng/họ tên hoặc mã số nội bộ.",
+        "special_requirements": "Nếu thiếu thông tin chữ ký/số phiếu thì giữ nguyên đường chấm để ký tay.",
+        "empty_behavior": "keep_template",
+        "extraction_context": "Số thứ tự của trang biểu mẫu, nằm dưới số phiếu",
+        "examples": []
+      }
+    },
+    {
+      "key": "ten_mmtb",
+      "label": "Tên MMTB",
+      "type": "string",
+      "kind": "inline_dot_leader",
+      "status": "approved",
+      "locator": {
+        "engine": "docx",
+        "paragraph_index": 2,
+        "scope": "body_paragraph",
+        "anchor_before": "Tên MMTB:",
+        "anchor_after": "MSTS",
+        "placeholder_regex": "[…\\.]{3,}|_{3,}",
+        "original_span_text": "………………………………………………………………….."
+      },
+      "formatting": {
+        "font_name": "Arial",
+        "font_size_pt": 12.0,
+        "bold": null,
+        "italic": null,
+        "underline": false,
+        "color_hex": null,
+        "alignment": "left",
+        "line_spacing": null,
+        "space_before_pt": null,
+        "space_after_pt": 0.0,
+        "preserve_template_run_style": true,
+        "dot_leader_mode": "replace_keep_prefix_space"
+      },
+      "constraints": {
+        "required": true,
+        "max_length": 255
+      },
+      "ai_rules": {
+        "writing_tone": "Ngắn gọn, chuẩn xác thuật ngữ nội bộ doanh nghiệp; không lặp lại nhãn trường.",
+        "special_requirements": "Kiểm tra đối chiếu tên thiết bị/bộ phận thống nhất với nội dung thô.",
+        "empty_behavior": "keep_template",
+        "extraction_context": "Tên máy móc thiết bị (MMTB) được đề cập trong phần 1: YÊU CẦU KIỂM TRA",
+        "examples": []
+      }
+    },
+    {
+      "key": "msts",
+      "label": "MSTS",
+      "type": "string",
+      "kind": "inline_dot_leader",
+      "status": "approved",
+      "locator": {
+        "engine": "docx",
+        "paragraph_index": 2,
+        "scope": "body_paragraph",
+        "anchor_before": "MSTS",
+        "anchor_after": "",
+        "placeholder_regex": "[…\\.]{3,}|_{3,}",
+        "original_span_text": "…………………………."
+      },
+      "formatting": {
+        "font_name": "Arial",
+        "font_size_pt": 12.0,
+        "bold": null,
+        "italic": null,
+        "underline": false,
+        "color_hex": null,
+        "alignment": "left",
+        "line_spacing": null,
+        "space_before_pt": null,
+        "space_after_pt": 0.0,
+        "preserve_template_run_style": true,
+        "dot_leader_mode": "replace_keep_prefix_space"
+      },
+      "constraints": {
+        "required": true,
+        "max_length": 50
+      },
+      "ai_rules": {
+        "writing_tone": "Ngắn gọn, chuẩn xác thuật ngữ nội bộ doanh nghiệp; không lặp lại nhãn trường.",
+        "special_requirements": "Kiểm tra đối chiếu tên thiết bị/bộ phận thống nhất với nội dung thô.",
+        "empty_behavior": "keep_template",
+        "extraction_context": "Mã số tài sản (MSTS) của máy móc thiết bị đang yêu cầu sửa chữa",
+        "examples": []
+      }
+    },
+    {
+      "key": "hieu_may",
+      "label": "Hiệu máy",
+      "type": "string",
+      "kind": "inline_dot_leader",
+      "status": "approved",
+      "locator": {
+        "engine": "docx",
+        "paragraph_index": 3,
+        "scope": "body_paragraph",
+        "anchor_before": "Hiệu máy :",
+        "anchor_after": "Vị trí để MMTB",
+        "placeholder_regex": "[…\\.]{3,}|_{3,}",
+        "original_span_text": "…………………………………………."
+      },
+      "formatting": {
+        "font_name": "Arial",
+        "font_size_pt": 12.0,
+        "bold": null,
+        "italic": null,
+        "underline": false,
+        "color_hex": null,
+        "alignment": "left",
+        "line_spacing": null,
+        "space_before_pt": null,
+        "space_after_pt": 0.0,
+        "preserve_template_run_style": true,
+        "dot_leader_mode": "replace_keep_prefix_space"
+      },
+      "constraints": {
+        "required": true,
+        "max_length": 100
+      },
+      "ai_rules": {
+        "writing_tone": "Ngắn gọn, chuẩn xác thuật ngữ nội bộ doanh nghiệp; không lặp lại nhãn trường.",
+        "special_requirements": "Kiểm tra đối chiếu tên thiết bị/bộ phận thống nhất với nội dung thô.",
+        "empty_behavior": "keep_template",
+        "extraction_context": "Nhãn hiệu/Thương hiệu của máy móc",
+        "examples": []
+      }
+    },
+    {
+      "key": "vi_tri_de_mmtb",
+      "label": "Vị trí để MMTB",
+      "type": "string",
+      "kind": "inline_dot_leader",
+      "status": "approved",
+      "locator": {
+        "engine": "docx",
+        "paragraph_index": 3,
+        "scope": "body_paragraph",
+        "anchor_before": "Vị trí để MMTB :",
+        "anchor_after": "",
+        "placeholder_regex": "[…\\.]{3,}|_{3,}",
+        "original_span_text": "………….……………………………"
+      },
+      "formatting": {
+        "font_name": "Arial",
+        "font_size_pt": 12.0,
+        "bold": null,
+        "italic": null,
+        "underline": false,
+        "color_hex": null,
+        "alignment": "left",
+        "line_spacing": null,
+        "space_before_pt": null,
+        "space_after_pt": 0.0,
+        "preserve_template_run_style": true,
+        "dot_leader_mode": "replace_keep_prefix_space"
+      },
+      "constraints": {
+        "required": true,
+        "max_length": 150
+      },
+      "ai_rules": {
+        "writing_tone": "Ngắn gọn, chuẩn xác thuật ngữ nội bộ doanh nghiệp; không lặp lại nhãn trường.",
+        "special_requirements": "Kiểm tra đối chiếu tên thiết bị/bộ phận thống nhất với nội dung thô.",
+        "empty_behavior": "keep_template",
+        "extraction_context": "Vị trí không gian/phân xưởng đang đặt máy móc",
+        "examples": []
+      }
+    },
+    {
+      "key": "hien_trang",
+      "label": "Hiện trạng",
+      "type": "string",
+      "kind": "multiline_dot_leader",
+      "status": "approved",
+      "locator": {
+        "engine": "docx",
+        "paragraph_index": 4,
+        "scope": "body_paragraph",
+        "anchor_before": "Hiện trạng:",
+        "anchor_after": "",
+        "placeholder_regex": "[…\\.]{3,}|_{3,}",
+        "original_span_text": "………………………………………………………………………………………………………",
+        "continuation_paragraphs": [
+          5
+        ]
+      },
+      "formatting": {
+        "font_name": "Arial",
+        "font_size_pt": 12.0,
+        "bold": null,
+        "italic": null,
+        "underline": false,
+        "color_hex": null,
+        "alignment": "left",
+        "line_spacing": null,
+        "space_before_pt": null,
+        "space_after_pt": 0.0,
+        "preserve_template_run_style": true,
+        "dot_leader_mode": "replace_keep_prefix_space"
+      },
+      "constraints": {
+        "required": true,
+        "max_length": 1000
+      },
+      "ai_rules": {
+        "writing_tone": "Văn phong kỹ thuật súc tích, câu hoàn chỉnh, nêu rõ hiện tượng/nguyên nhân/hướng xử lý; không dùng văn nói.",
+        "special_requirements": "Tổng hợp gọn từ nguồn thô nhưng giữ đầy đủ thông số kỹ thuật, mã lỗi hoặc tên bộ phận.",
+        "empty_behavior": "keep_template",
+        "extraction_context": "Mô tả chi tiết hiện trạng hư hỏng, lỗi của thiết bị do người sử dụng báo cáo",
+        "examples": []
+      }
+    },
+    {
+      "key": "nguyen_nhan",
+      "label": "Nguyên nhân",
+      "type": "string",
+      "kind": "inline_dot_leader",
+      "status": "approved",
+      "locator": {
+        "engine": "docx",
+        "paragraph_index": 6,
+        "scope": "body_paragraph",
+        "anchor_before": "Nguyên nhân",
+        "anchor_after": "",
+        "placeholder_regex": "[…\\.]{3,}|_{3,}",
+        "original_span_text": "......................................................................................................................................."
+      },
+      "formatting": {
+        "font_name": "Arial",
+        "font_size_pt": 12.0,
+        "bold": null,
+        "italic": null,
+        "underline": false,
+        "color_hex": null,
+        "alignment": "left",
+        "line_spacing": null,
+        "space_before_pt": null,
+        "space_after_pt": 0.0,
+        "preserve_template_run_style": true,
+        "dot_leader_mode": "replace_keep_prefix_space"
+      },
+      "constraints": {
+        "required": false,
+        "max_length": 500
+      },
+      "ai_rules": {
+        "writing_tone": "Văn phong kỹ thuật súc tích, câu hoàn chỉnh, nêu rõ hiện tượng/nguyên nhân/hướng xử lý; không dùng văn nói.",
+        "special_requirements": "Tổng hợp gọn từ nguồn thô nhưng giữ đầy đủ thông số kỹ thuật, mã lỗi hoặc tên bộ phận.",
+        "empty_behavior": "keep_template",
+        "extraction_context": "Phán đoán nguyên nhân gây ra hư hỏng máy móc",
+        "examples": []
+      }
+    },
+    {
+      "key": "thoi_gian_dung_may",
+      "label": "Thời gian dừng máy(nếucó)",
+      "type": "string",
+      "kind": "composite_slots",
+      "status": "approved",
+      "locator": {
+        "engine": "docx",
+        "paragraph_index": 7,
+        "scope": "body_paragraph",
+        "slots": [
+          {
+            "slot_key": "gio",
+            "anchor_before": "lúc",
+            "anchor_after": "h",
+            "placeholder_regex": "[…\\.]{2,}"
+          },
+          {
+            "slot_key": "phut",
+            "anchor_before": "h",
+            "anchor_after": ",",
+            "placeholder_regex": "[…\\.]{2,}"
+          },
+          {
+            "slot_key": "ngay",
+            "anchor_before": "ngày",
+            "anchor_after": "/",
+            "placeholder_regex": "[…\\.]{2,}",
+            "occurrence_index": 0
+          },
+          {
+            "slot_key": "thang",
+            "anchor_before": "/",
+            "anchor_after": "/",
+            "placeholder_regex": "[…\\.]{2,}",
+            "occurrence_index": 0
+          },
+          {
+            "slot_key": "nam",
+            "anchor_before": "/",
+            "anchor_after": "",
+            "placeholder_regex": "[…\\.]{2,}",
+            "occurrence_index": 1
+          }
+        ]
+      },
+      "formatting": {
+        "font_name": "Arial",
+        "font_size_pt": 12.0,
+        "bold": null,
+        "italic": null,
+        "underline": true,
+        "color_hex": null,
+        "alignment": "left",
+        "line_spacing": null,
+        "space_before_pt": null,
+        "space_after_pt": 0.0,
+        "preserve_template_run_style": true
+      },
+      "constraints": {
+        "required": false,
+        "max_length": 100
+      },
+      "ai_rules": {
+        "writing_tone": "Định dạng ngày/giờ chuẩn hành chính Việt Nam (dd/mm/yyyy hoặc HHhMM ngày dd/mm/yyyy).",
+        "special_requirements": "Không tự bịa thời điểm nếu nguồn thô không đề cập.",
+        "empty_behavior": "keep_template",
+        "extraction_context": "Thời gian (giờ, ngày, tháng, năm) bắt đầu dừng thiết bị do sự cố",
+        "examples": [
+          "08h30 ngày 07/12/2026"
+        ]
+      }
+    },
+    {
+      "key": "nguoi_lap_phieu",
+      "label": "Người lập phiếu",
+      "type": "string",
+      "kind": "inline_dot_leader",
+      "status": "approved",
+      "locator": {
+        "engine": "docx",
+        "scope": "body_paragraph",
+        "paragraph_index": 11,
+        "match_mode": "whole_paragraph",
+        "original_span_text": "…………………………………"
+      },
+      "formatting": {
+        "font_name": "Arial",
+        "font_size_pt": 10.0,
+        "bold": true,
+        "italic": null,
+        "underline": false,
+        "color_hex": null,
+        "alignment": "center",
+        "line_spacing": 1.5,
+        "space_before_pt": null,
+        "space_after_pt": 0.0,
+        "preserve_template_run_style": true
+      },
+      "constraints": {
+        "required": true,
+        "max_length": 100
+      },
+      "ai_rules": {
+        "writing_tone": "Viết hoa đúng chuẩn danh từ riêng/họ tên hoặc mã số nội bộ.",
+        "special_requirements": "Nếu thiếu thông tin chữ ký/số phiếu thì giữ nguyên đường chấm để ký tay.",
+        "empty_behavior": "keep_template",
+        "extraction_context": "Chữ ký/Họ tên của người thực hiện lập phiếu yêu cầu",
+        "examples": []
+      }
+    },
+    {
+      "key": "tham_gia_xac_dinh",
+      "label": "Tham gia xác định",
+      "type": "string",
+      "kind": "inline_dot_leader",
+      "status": "approved",
+      "locator": {
+        "engine": "docx",
+        "paragraph_index": 13,
+        "scope": "body_paragraph",
+        "anchor_before": "Tham gia xác định :",
+        "anchor_after": "",
+        "placeholder_regex": "[…\\.]{3,}|_{3,}",
+        "original_span_text": "……………………………………………………………………………………………."
+      },
+      "formatting": {
+        "font_name": "Arial",
+        "font_size_pt": 12.0,
+        "bold": null,
+        "italic": null,
+        "underline": false,
+        "color_hex": null,
+        "alignment": "justify",
+        "line_spacing": 1.0,
+        "space_before_pt": 6.0,
+        "space_after_pt": 6.0,
+        "preserve_template_run_style": true,
+        "dot_leader_mode": "replace_keep_prefix_space"
+      },
+      "constraints": {
+        "required": false,
+        "max_length": 200
+      },
+      "ai_rules": {
+        "writing_tone": "Ngắn gọn, chuẩn xác thuật ngữ nội bộ doanh nghiệp; không lặp lại nhãn trường.",
+        "special_requirements": "Kiểm tra đối chiếu tên thiết bị/bộ phận thống nhất với nội dung thô.",
+        "empty_behavior": "keep_template",
+        "extraction_context": "Thành phần tham gia xác định tình trạng hỏng hóc ở mục 2",
+        "examples": []
+      }
+    },
+    {
+      "key": "hien_trang_xac_dinh",
+      "label": "Hiện trạng xác định",
+      "type": "string",
+      "kind": "inline_dot_leader",
+      "status": "approved",
+      "locator": {
+        "engine": "docx",
+        "paragraph_index": 14,
+        "scope": "body_paragraph",
+        "anchor_before": "Hiện trạng xác định :",
+        "anchor_after": "",
+        "placeholder_regex": "[…\\.]{3,}|_{3,}",
+        "original_span_text": "……………………………………………………………………………………………"
+      },
+      "formatting": {
+        "font_name": "Arial",
+        "font_size_pt": 12.0,
+        "bold": null,
+        "italic": null,
+        "underline": false,
+        "color_hex": null,
+        "alignment": "justify",
+        "line_spacing": 1.0,
+        "space_before_pt": 6.0,
+        "space_after_pt": 6.0,
+        "preserve_template_run_style": true,
+        "dot_leader_mode": "replace_keep_prefix_space"
+      },
+      "constraints": {
+        "required": true,
+        "max_length": 1000
+      },
+      "ai_rules": {
+        "writing_tone": "Văn phong kỹ thuật súc tích, câu hoàn chỉnh, nêu rõ hiện tượng/nguyên nhân/hướng xử lý; không dùng văn nói.",
+        "special_requirements": "Tổng hợp gọn từ nguồn thô nhưng giữ đầy đủ thông số kỹ thuật, mã lỗi hoặc tên bộ phận.",
+        "empty_behavior": "keep_template",
+        "extraction_context": "Tình trạng lỗi kỹ thuật cụ thể của máy móc sau khi được xác định chuyên môn",
+        "examples": []
+      }
+    },
+    {
+      "key": "de_xuat",
+      "label": "Đề xuất",
+      "type": "string",
+      "kind": "multiline_dot_leader",
+      "status": "approved",
+      "locator": {
+        "engine": "docx",
+        "paragraph_index": 15,
+        "scope": "body_paragraph",
+        "anchor_before": "Đề xuất (nếucó) :",
+        "anchor_after": "",
+        "placeholder_regex": "[…\\.]{3,}|_{3,}",
+        "original_span_text": "………………………………………………………………............................................",
+        "continuation_paragraphs": [
+          16
+        ]
+      },
+      "formatting": {
+        "font_name": "Arial",
+        "font_size_pt": 12.0,
+        "bold": null,
+        "italic": null,
+        "underline": false,
+        "color_hex": null,
+        "alignment": "justify",
+        "line_spacing": 1.0,
+        "space_before_pt": 6.0,
+        "space_after_pt": 6.0,
+        "preserve_template_run_style": true,
+        "dot_leader_mode": "replace_keep_prefix_space"
+      },
+      "constraints": {
+        "required": false,
+        "max_length": 500
+      },
+      "ai_rules": {
+        "writing_tone": "Văn phong kỹ thuật súc tích, câu hoàn chỉnh, nêu rõ hiện tượng/nguyên nhân/hướng xử lý; không dùng văn nói.",
+        "special_requirements": "Tổng hợp gọn từ nguồn thô nhưng giữ đầy đủ thông số kỹ thuật, mã lỗi hoặc tên bộ phận.",
+        "empty_behavior": "keep_template",
+        "extraction_context": "Ý kiến đề xuất chuyên môn (vd: bảo trì, thay phụ kiện, thay mới)",
+        "examples": []
+      }
+    },
+    {
+      "key": "muc_dich_su_dung",
+      "label": "Mục đích sử dụng",
+      "type": "enum",
+      "kind": "textbox_checkbox",
+      "status": "approved",
+      "locator": {
+        "engine": "docx",
+        "scope": "textbox",
+        "checked_mark": "✓",
+        "options_map": {
+          "thaythe": "Text Box 2",
+          "trang_bi_moi": "Text Box 1"
+        }
+      },
+      "formatting": {
+        "font_name": "Arial",
+        "font_size_pt": 11.0,
+        "bold": true,
+        "alignment": "center"
+      },
+      "constraints": {
+        "required": false,
+        "enum": [
+          "thaythe",
+          "trang_bi_moi"
+        ]
+      },
+      "ai_rules": {
+        "extraction_context": "Chọn một trong các mục đích: ThayThế, Trang bị mới.",
+        "writing_tone": "Trả về đúng key trong enum: ['thaythe', 'trang_bi_moi'].",
+        "special_requirements": "Tự động đánh dấu ✓ vào ô TextBox tương ứng, để trống ô còn lại.",
+        "empty_behavior": "keep_template",
+        "examples": [
+          "thaythe"
+        ]
+      }
+    }
+  ],
+  "tables": [
+    {
+      "key": "danh_sach_vat_tu",
+      "label": "Bảng dữ liệu (STT, TÊN VẬT TƯ, MÃ SỐ CATALOGUE, MÃ SỐ VT...)",
+      "status": "approved",
+      "locator": {
+        "engine": "docx",
+        "table_index": 1,
+        "header_rows": [
+          0
+        ],
+        "data_start_row": 1,
+        "template_row_count": 9,
+        "total_row_index": null
+      },
+      "overflow_policy": "clone_rows",
+      "constraints": {
+        "required": false
+      },
+      "ai_rules": {
+        "extraction_context": "Bảng danh sách vật tư/phụ tùng thay thế bao gồm 10 cột, ghi rõ số lượng và mã số tương ứng",
+        "special_requirements": "Giữ nguyên thứ tự cột; đánh STT tự động từ 1."
+      },
+      "columns": [
+        {
+          "col_index": 0,
+          "key": "stt",
+          "header": "STT",
+          "type": "number",
+          "auto_sequence": true,
+          "formatting": {
+            "font_name": "Arial",
+            "font_size_pt": 10.0,
+            "bold": true,
+            "italic": null,
+            "underline": false,
+            "color_hex": null,
+            "alignment": "center",
+            "line_spacing": 1.5,
+            "space_before_pt": null,
+            "space_after_pt": 0.0
+          },
+          "constraints": {
+            "required": true
+          },
+          "ai_rules": {
+            "writing_tone": "Chỉ ghi giá trị số thuần, chuẩn hóa dấu thập phân.",
+            "special_requirements": "Không kèm đơn vị tính vào ô số.",
+            "empty_behavior": "clear"
+          }
+        },
+        {
+          "col_index": 1,
+          "key": "ten_vat_tu",
+          "header": "TÊN VẬT TƯ",
+          "type": "string",
+          "auto_sequence": false,
+          "formatting": {
+            "font_name": "Arial",
+            "font_size_pt": 10.0,
+            "bold": true,
+            "italic": null,
+            "underline": false,
+            "color_hex": null,
+            "alignment": "justify",
+            "line_spacing": 1.5,
+            "space_before_pt": null,
+            "space_after_pt": 0.0
+          },
+          "constraints": {
+            "required": true
+          },
+          "ai_rules": {
+            "writing_tone": "Ngắn gọn, chuẩn xác thuật ngữ nội bộ doanh nghiệp; không lặp lại nhãn trường.",
+            "special_requirements": "Kiểm tra đối chiếu tên thiết bị/bộ phận thống nhất với nội dung thô.",
+            "empty_behavior": "keep_template"
+          }
+        },
+        {
+          "col_index": 2,
+          "key": "ma_so_catalogue",
+          "header": "MÃ SỐ CATALOGUE",
+          "type": "string",
+          "auto_sequence": false,
+          "formatting": {
+            "font_name": "Arial",
+            "font_size_pt": 10.0,
+            "bold": true,
+            "italic": null,
+            "underline": false,
+            "color_hex": null,
+            "alignment": "justify",
+            "line_spacing": 1.5,
+            "space_before_pt": null,
+            "space_after_pt": 0.0
+          },
+          "constraints": {
+            "required": false
+          },
+          "ai_rules": {
+            "writing_tone": "Viết hoa đúng chuẩn danh từ riêng/họ tên hoặc mã số nội bộ.",
+            "special_requirements": "Nếu thiếu thông tin chữ ký/số phiếu thì giữ nguyên đường chấm để ký tay.",
+            "empty_behavior": "keep_template"
+          }
+        },
+        {
+          "col_index": 3,
+          "key": "ma_so_vt",
+          "header": "MÃ SỐ VT",
+          "type": "string",
+          "auto_sequence": false,
+          "formatting": {
+            "font_name": "Arial",
+            "font_size_pt": 10.0,
+            "bold": true,
+            "italic": null,
+            "underline": false,
+            "color_hex": null,
+            "alignment": "justify",
+            "line_spacing": 1.5,
+            "space_before_pt": null,
+            "space_after_pt": 0.0
+          },
+          "constraints": {
+            "required": false
+          },
+          "ai_rules": {
+            "writing_tone": "Viết hoa đúng chuẩn danh từ riêng/họ tên hoặc mã số nội bộ.",
+            "special_requirements": "Nếu thiếu thông tin chữ ký/số phiếu thì giữ nguyên đường chấm để ký tay.",
+            "empty_behavior": "keep_template"
+          }
+        },
+        {
+          "col_index": 4,
+          "key": "dvt",
+          "header": "ĐVT",
+          "type": "string",
+          "auto_sequence": false,
+          "formatting": {
+            "font_name": "Arial",
+            "font_size_pt": 10.0,
+            "bold": true,
+            "italic": null,
+            "underline": false,
+            "color_hex": null,
+            "alignment": "center",
+            "line_spacing": 1.5,
+            "space_before_pt": null,
+            "space_after_pt": 0.0
+          },
+          "constraints": {
+            "required": false
+          },
+          "ai_rules": {
+            "writing_tone": "Ngắn gọn, chuẩn xác thuật ngữ nội bộ doanh nghiệp; không lặp lại nhãn trường.",
+            "special_requirements": "Kiểm tra đối chiếu tên thiết bị/bộ phận thống nhất với nội dung thô.",
+            "empty_behavior": "keep_template"
+          }
+        },
+        {
+          "col_index": 5,
+          "key": "sl_yeu_cau",
+          "header": "SL yêu cầu",
+          "type": "number",
+          "auto_sequence": false,
+          "formatting": {
+            "font_name": "Arial",
+            "font_size_pt": 10.0,
+            "bold": true,
+            "italic": null,
+            "underline": false,
+            "color_hex": null,
+            "alignment": "center",
+            "line_spacing": 1.5,
+            "space_before_pt": null,
+            "space_after_pt": 0.0
+          },
+          "constraints": {
+            "required": false
+          },
+          "ai_rules": {
+            "writing_tone": "Chỉ ghi giá trị số thuần, chuẩn hóa dấu thập phân.",
+            "special_requirements": "Không kèm đơn vị tính vào ô số.",
+            "empty_behavior": "clear"
+          }
+        },
+        {
+          "col_index": 6,
+          "key": "sl_ton",
+          "header": "SL tồn",
+          "type": "number",
+          "auto_sequence": false,
+          "formatting": {
+            "font_name": "Arial",
+            "font_size_pt": 10.0,
+            "bold": true,
+            "italic": null,
+            "underline": false,
+            "color_hex": null,
+            "alignment": "center",
+            "line_spacing": 1.5,
+            "space_before_pt": null,
+            "space_after_pt": 0.0
+          },
+          "constraints": {
+            "required": false
+          },
+          "ai_rules": {
+            "writing_tone": "Chỉ ghi giá trị số thuần, chuẩn hóa dấu thập phân.",
+            "special_requirements": "Không kèm đơn vị tính vào ô số.",
+            "empty_behavior": "clear"
+          }
+        },
+        {
+          "col_index": 7,
+          "key": "sl_thuc_cap",
+          "header": "SLthực cấp",
+          "type": "number",
+          "auto_sequence": false,
+          "formatting": {
+            "font_name": "Arial",
+            "font_size_pt": 10.0,
+            "bold": true,
+            "italic": null,
+            "underline": false,
+            "color_hex": null,
+            "alignment": "center",
+            "line_spacing": 1.5,
+            "space_before_pt": null,
+            "space_after_pt": 0.0
+          },
+          "constraints": {
+            "required": false
+          },
+          "ai_rules": {
+            "writing_tone": "Chỉ ghi giá trị số thuần, chuẩn hóa dấu thập phân.",
+            "special_requirements": "Không kèm đơn vị tính vào ô số.",
+            "empty_behavior": "clear"
+          }
+        },
+        {
+          "col_index": 8,
+          "key": "sl_can_mua",
+          "header": "SLcần mua",
+          "type": "number",
+          "auto_sequence": false,
+          "formatting": {
+            "font_name": "Arial",
+            "font_size_pt": 10.0,
+            "bold": true,
+            "italic": null,
+            "underline": false,
+            "color_hex": null,
+            "alignment": "center",
+            "line_spacing": 1.5,
+            "space_before_pt": null,
+            "space_after_pt": 0.0
+          },
+          "constraints": {
+            "required": false
+          },
+          "ai_rules": {
+            "writing_tone": "Chỉ ghi giá trị số thuần, chuẩn hóa dấu thập phân.",
+            "special_requirements": "Không kèm đơn vị tính vào ô số.",
+            "empty_behavior": "clear"
+          }
+        },
+        {
+          "col_index": 9,
+          "key": "ngay_can",
+          "header": "Ngày cần",
+          "type": "string",
+          "auto_sequence": false,
+          "formatting": {
+            "font_name": "Arial",
+            "font_size_pt": 10.0,
+            "bold": true,
+            "italic": null,
+            "underline": false,
+            "color_hex": null,
+            "alignment": "justify",
+            "line_spacing": 1.5,
+            "space_before_pt": null,
+            "space_after_pt": 0.0
+          },
+          "constraints": {
+            "required": false
+          },
+          "ai_rules": {
+            "writing_tone": "Định dạng ngày/giờ chuẩn hành chính Việt Nam (dd/mm/yyyy hoặc HHhMM ngày dd/mm/yyyy).",
+            "special_requirements": "Không tự bịa thời điểm nếu nguồn thô không đề cập.",
+            "empty_behavior": "keep_template"
+          }
+        }
+      ]
+    }
+  ],
+  "protected_regions": [
+    {
+      "type": "table",
+      "table_index": 2,
+      "reason": "Bảng chữ ký / thông tin tĩnh"
+    }
+  ]
+}
